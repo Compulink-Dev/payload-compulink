@@ -5,7 +5,7 @@ import Navbar from './_components/navbar'
 import Footer from '@/app/(front)/_components/bottom'
 import './globals.css'
 import { Toaster } from '@/components/ui/sonner'
-import ChatbotWidget from '@/components/chatbot-widget'
+import TawkChat from '@/components/tawk-chat'
 import JsonLd from '@/components/json-ld'
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/constants/site'
 import type { Metadata } from 'next'
@@ -96,7 +96,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         <main>{children}</main>
         <Footer />
         <Toaster />
-        <ChatbotWidget />
+        <TawkChat />
         <Analytics />
         <SpeedInsights />
       </body>

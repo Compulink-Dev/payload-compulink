@@ -20,10 +20,11 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { ArrowLeft, CheckCircle2, Home, PackageX, Quote } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Home, Mail, PackageX, Phone, Quote } from 'lucide-react'
 import { getProduct } from '@/lib/products/getProduct'
 import { formatPrice } from '@/lib/products/constants'
 import { ProductGallery } from '../_components/product-gallery'
+import { mailtoOrderUrl, telOrderUrl, whatsappOrderUrl, SITE_URL } from '@/lib/constants/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -144,18 +145,49 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           )}
 
           {/* CTA */}
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
-            <Button
-              asChild
-              size="lg"
-              className="bg-blue-600 hover:bg-blue-700 text-white"
-            >
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-4">
+            <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 text-white">
+              <a
+                href={whatsappOrderUrl({
+                  title: product.title,
+                  sku: product.sku,
+                  price: formatPrice(product.price),
+                  url: `${SITE_URL}/catalog/${product.id}`,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp to Order
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-blue-600 text-blue-700 hover:bg-blue-50">
+              <a
+                href={mailtoOrderUrl({
+                  title: product.title,
+                  sku: product.sku,
+                  price: formatPrice(product.price),
+                  url: `${SITE_URL}/catalog/${product.id}`,
+                })}
+              >
+                <Mail className="mr-2 h-5 w-5" />
+                Email to Order
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href={telOrderUrl()}>
+                <Phone className="mr-2 h-5 w-5" />
+                Call to Order
+              </a>
+            </Button>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 mb-8">
+            <Button asChild size="lg" variant="secondary">
               <Link href="/contact">
                 <Quote className="mr-2 h-5 w-5" />
                 Request a Quote
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="ghost">
               <Link href="/catalog">
                 <ArrowLeft className="mr-2 h-5 w-5" />
                 Back to Catalog

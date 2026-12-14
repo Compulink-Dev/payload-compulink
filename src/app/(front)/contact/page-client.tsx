@@ -25,6 +25,7 @@ import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import GsapReveal from '@/components/ui/gsap-reveal'
 import posthog from 'posthog-js'
+import { CONTACT, whatsappOrderUrl, mailtoOrderUrl, telOrderUrl } from '@/lib/constants/site'
 
 const isPostHogConfigured = Boolean(
   process.env.NEXT_PUBLIC_POSTHOG_KEY && process.env.NEXT_PUBLIC_POSTHOG_HOST,
@@ -302,8 +303,16 @@ function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1 text-gray-800">Email</h3>
-                    <p className="text-sm text-gray-600 mb-1">info@compulink.co.zw</p>
-                    <p className="text-sm text-gray-600">support@compulink.co.zw</p>
+                    <p className="text-sm text-gray-600 mb-1">
+                      <a href={`mailto:${CONTACT.email}`} className="hover:text-blue-600">{CONTACT.email}</a>
+                    </p>
+                    <p className="text-sm text-gray-600 mb-1">
+                      <a href={`mailto:${CONTACT.supportEmail}`} className="hover:text-blue-600">{CONTACT.supportEmail}</a>
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      <a href={`mailto:${CONTACT.retailEmail}`} className="hover:text-blue-600">{CONTACT.retailEmail}</a>
+                      <span className="ml-2 text-xs text-gray-500">(Retail/Orders)</span>
+                    </p>
                   </div>
                 </div>
 
@@ -313,11 +322,35 @@ function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1 text-gray-800">Phone</h3>
-                    <p className="text-sm text-gray-600 mb-1">+263 867 710 5028</p>
-                    <p className="text-sm text-gray-600">+263 719 494 407</p>
+                    <p className="text-sm text-gray-600 mb-1">
+                      <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="hover:text-blue-600">{CONTACT.phone}</a>
+                    </p>
+                    <p className="text-sm text-gray-600">
+                      <a href={telOrderUrl()} className="hover:text-blue-600">{CONTACT.phoneAlt}</a>
+                    </p>
                     <Badge variant="outline" className="mt-1 bg-green-50 text-green-700">
-                      Bulawayo: +263 719 494 407
+                      Bulawayo: {CONTACT.phoneAlt}
                     </Badge>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-green-100 rounded-lg flex-shrink-0">
+                    <MessageSquare className="h-5 w-5 text-green-700" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1 text-gray-800">Order / Delivery</h3>
+                    <div className="flex flex-col gap-2 mt-2">
+                      <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="text-sm text-green-700 hover:underline font-medium">
+                        WhatsApp to order
+                      </a>
+                      <a href={mailtoOrderUrl()} className="text-sm text-blue-700 hover:underline font-medium">
+                        Email to order ({CONTACT.retailEmail})
+                      </a>
+                      <a href={telOrderUrl()} className="text-sm text-gray-700 hover:underline font-medium">
+                        Call to order / Dial a delivery
+                      </a>
+                    </div>
                   </div>
                 </div>
 

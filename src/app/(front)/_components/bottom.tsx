@@ -2,6 +2,7 @@ import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
+import { CONTACT, whatsappOrderUrl } from '@/lib/constants/site'
 
 function Footer() {
   const quickLinks = [
@@ -68,11 +69,27 @@ function Footer() {
             <div className="space-y-3 mb-6">
               <div className="flex items-center gap-3 text-gray-300">
                 <Phone size={16} className="text-blue-400" />
-                <span className="text-sm">+263 242 494 407</span>
+                <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="text-sm hover:text-white transition-colors">
+                  {CONTACT.phone}
+                </a>
               </div>
               <div className="flex items-center gap-3 text-gray-300">
                 <Mail size={16} className="text-blue-400" />
-                <span className="text-sm">info@compulink.co.zw</span>
+                <a href={`mailto:${CONTACT.email}`} className="text-sm hover:text-white transition-colors">
+                  {CONTACT.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-3 text-gray-300">
+                <Mail size={16} className="text-blue-400" />
+                <a href={`mailto:${CONTACT.retailEmail}`} className="text-sm hover:text-white transition-colors">
+                  {CONTACT.retailEmail} (Orders)
+                </a>
+              </div>
+              <div className="flex items-center gap-3 text-gray-300">
+                <Phone size={16} className="text-green-400" />
+                <a href={whatsappOrderUrl()} target="_blank" rel="noopener noreferrer" className="text-sm hover:text-white transition-colors">
+                  WhatsApp / Call: {CONTACT.phoneAlt}
+                </a>
               </div>
               <div className="flex items-center gap-3 text-gray-300">
                 <MapPin size={16} className="text-blue-400" />
